@@ -4,16 +4,16 @@
 
 | Item | Value |
 |---|---|
-| Date | 2026-11-29 |
+| Date | 2026-12-05 |
 | Environment | Linux, Python 3.13, pytest 9.1, pytest-cov 7 |
-| Result | **108 passed · 0 failed** in under 1 second |
+| Result | **110 passed · 0 failed** in under 1 second |
 | Code coverage | **99%** (statements) |
 
 | Suite | Tests | Passed |
 |---|---|---|
 | Parser | 15 | 15 |
 | Rules | 69 | 69 |
-| Sample files | 16 | 16 |
+| Sample files | 18 | 18 |
 | Command line | 8 | 8 |
 
 Windows and Python 3.10 results come from the GitHub Actions run (see the badge on the README).
@@ -33,6 +33,7 @@ Windows and Python 3.10 results come from the GitHub Actions run (see the badge 
 | invalid/inpatient_without_bed.hl7 | `INPATIENT_NO_LOCATION` at PV1-3 | caught |
 | invalid/invalid_sex_code.hl7 | `INVALID_CODE` at PID-8 | caught |
 | invalid/missing_control_id.hl7 | `REQUIRED_FIELD` at MSH-10 | caught |
+| invalid/missing_patient_id.hl7 | `REQUIRED_FIELD` at PID-3 | caught |
 | invalid/missing_pid.hl7 | `MISSING_SEGMENT` PID | caught |
 | invalid/non_numeric_result.hl7 | `VALUE_NOT_NUMERIC` at OBX-5 | caught |
 | invalid/not_hl7.hl7 | `PARSE_ERROR` | caught |

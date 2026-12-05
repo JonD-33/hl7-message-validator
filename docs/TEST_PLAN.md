@@ -33,7 +33,7 @@ message types other than the six supported, and performance with very large batc
 ## 4. Test data
 
 Synthetic only. Five valid samples (admit, discharge, outpatient registration, lab order,
-lab result with glucose, creatinine and potassium using LOINC codes) and ten invalid
+lab result with glucose, creatinine and potassium using LOINC codes) and eleven invalid
 samples, each broken in exactly one way.
 
 ## 5. Environment

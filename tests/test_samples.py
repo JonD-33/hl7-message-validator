@@ -15,6 +15,7 @@ EXPECTED_INVALID = {
     "inpatient_without_bed.hl7": "INPATIENT_NO_LOCATION",
     "invalid_sex_code.hl7": "INVALID_CODE",
     "missing_control_id.hl7": "REQUIRED_FIELD",
+    "missing_patient_id.hl7": "REQUIRED_FIELD",
     "missing_pid.hl7": "MISSING_SEGMENT",
     "non_numeric_result.hl7": "VALUE_NOT_NUMERIC",
     "not_hl7.hl7": "PARSE_ERROR",
@@ -38,6 +39,11 @@ def test_invalid_samples_fail_for_the_right_reason(name, code):
     report = validate(_read(SAMPLES / "invalid" / name))
     assert not report.is_valid
     assert report.codes() == {code}, [str(i) for i in report.issues]
+
+
+def test_missing_patient_id_points_at_pid_3():
+    report = validate(_read(SAMPLES / "invalid" / "missing_patient_id.hl7"))
+    assert [(i.code, i.location) for i in report.errors] == [("REQUIRED_FIELD", "PID-3")]
 
 
 def test_every_invalid_sample_is_listed():
