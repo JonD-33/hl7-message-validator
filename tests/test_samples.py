@@ -11,6 +11,7 @@ SAMPLES = Path(__file__).resolve().parent.parent / "samples"
 EXPECTED_INVALID = {
     "bad_birth_date.hl7": "INVALID_DATATYPE",
     "discharge_without_time.hl7": "MISSING_DISCHARGE_TIME",
+    "duplicate_pid.hl7": "DUPLICATE_SEGMENT",
     "final_result_no_value.hl7": "FINAL_RESULT_NO_VALUE",
     "inpatient_without_bed.hl7": "INPATIENT_NO_LOCATION",
     "invalid_sex_code.hl7": "INVALID_CODE",
@@ -44,6 +45,12 @@ def test_invalid_samples_fail_for_the_right_reason(name, code):
 def test_missing_patient_id_points_at_pid_3():
     report = validate(_read(SAMPLES / "invalid" / "missing_patient_id.hl7"))
     assert [(i.code, i.location) for i in report.errors] == [("REQUIRED_FIELD", "PID-3")]
+
+
+def test_two_patients_in_one_result_is_caught():
+    # A lab result carrying two PID segments could be filed to the wrong patient.
+    report = validate(_read(SAMPLES / "invalid" / "duplicate_pid.hl7"))
+    assert [(i.code, i.location) for i in report.errors] == [("DUPLICATE_SEGMENT", "PID")]
 
 
 def test_every_invalid_sample_is_listed():

@@ -4,16 +4,16 @@
 
 | Item | Value |
 |---|---|
-| Date | 2026-12-05 |
+| Date | 2026-12-06 |
 | Environment | Linux, Python 3.13, pytest 9.1, pytest-cov 7 |
-| Result | **110 passed · 0 failed** in under 1 second |
+| Result | **112 passed · 0 failed** in under 1 second |
 | Code coverage | **99%** (statements) |
 
 | Suite | Tests | Passed |
 |---|---|---|
 | Parser | 15 | 15 |
 | Rules | 69 | 69 |
-| Sample files | 18 | 18 |
+| Sample files | 20 | 20 |
 | Command line | 8 | 8 |
 
 Windows and Python 3.10 results come from the GitHub Actions run (see the badge on the README).
@@ -29,6 +29,7 @@ Windows and Python 3.10 results come from the GitHub Actions run (see the badge 
 | valid/oru_r01_lab_result.hl7 | pass | pass |
 | invalid/bad_birth_date.hl7 | `INVALID_DATATYPE` at PID-7 | caught |
 | invalid/discharge_without_time.hl7 | `MISSING_DISCHARGE_TIME` at PV1-45 | caught |
+| invalid/duplicate_pid.hl7 | `DUPLICATE_SEGMENT` PID (two patients in one lab result) | caught |
 | invalid/final_result_no_value.hl7 | `FINAL_RESULT_NO_VALUE` at OBX-5 | caught |
 | invalid/inpatient_without_bed.hl7 | `INPATIENT_NO_LOCATION` at PV1-3 | caught |
 | invalid/invalid_sex_code.hl7 | `INVALID_CODE` at PID-8 | caught |

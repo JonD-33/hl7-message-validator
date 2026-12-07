@@ -19,7 +19,7 @@ message types other than the six supported, and performance with very large batc
 |---|---|---|
 | Unit: parser | Line endings, MSH numbering, components, custom separators, BOM, unreadable input | `tests/test_parser.py` (15) |
 | Unit: rules | One rule per test, changing a single field of a clean message | `tests/test_rules.py` (69) |
-| End to end: samples | Each sample file gives the expected verdict and exactly the expected code | `tests/test_samples.py` (16) |
+| End to end: samples | Each sample file gives the expected verdict and exactly the expected code | `tests/test_samples.py` (20) |
 | System: CLI | Exit codes 0/1/2, JSON, strict, folder search, `python -m` | `tests/test_cli.py` (8) |
 
 **Techniques used**
@@ -33,7 +33,7 @@ message types other than the six supported, and performance with very large batc
 ## 4. Test data
 
 Synthetic only. Five valid samples (admit, discharge, outpatient registration, lab order,
-lab result with glucose, creatinine and potassium using LOINC codes) and eleven invalid
+lab result with glucose, creatinine and potassium using LOINC codes) and twelve invalid
 samples, each broken in exactly one way.
 
 ## 5. Environment

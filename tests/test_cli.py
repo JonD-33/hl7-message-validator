@@ -19,7 +19,7 @@ def test_invalid_file_exits_one_and_names_the_field(capsys):
 
 def test_folder_is_searched(capsys):
     assert main([str(SAMPLES)]) == 1
-    assert "5 of 16 messages passed" in capsys.readouterr().out
+    assert "5 of 17 messages passed" in capsys.readouterr().out
 
 
 def test_json_output(capsys):

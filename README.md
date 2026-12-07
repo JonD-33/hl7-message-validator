@@ -6,7 +6,7 @@ A Python tool that reads **HL7 v2** hospital messages and flags missing segments
 required fields, invalid codes, bad dates and clinically risky gaps, with the exact field
 that's wrong (for example `PID-7` or `OBX[2]-5`).
 
-**110 tests · 110 passing · 99% code coverage · no third-party runtime dependencies**
+**112 tests · 112 passing · 99% code coverage · no third-party runtime dependencies**
 
 ```text
 > python -m hl7validator samples\invalid\bad_birth_date.hl7
@@ -115,8 +115,8 @@ hl7-message-validator/
 │   └── cli.py         # command line
 ├── samples/
 │   ├── valid/         # 5 clean synthetic messages
-│   └── invalid/       # 11 messages, each broken in one way
-├── tests/             # 110 pytest tests
+│   └── invalid/       # 12 messages, each broken in one way
+├── tests/             # 112 pytest tests
 ├── docs/
 │   ├── RULES.md
 │   ├── TEST_PLAN.md
